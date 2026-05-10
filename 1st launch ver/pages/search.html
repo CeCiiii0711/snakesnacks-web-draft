@@ -1,0 +1,329 @@
+<!-- Search Results — body partial only -->
+<section class="section search-page">
+  <div class="container">
+
+    <!-- 顶部：左“found X products”，右侧（仅移动）Filter 按钮 -->
+    <div class="search-head">
+      <div class="search-count">found <span id="searchCount">127</span> products</div>
+      <button class="filter-trigger" data-open-filter aria-label="Open filters">Filter</button>
+    </div>
+    <br>
+
+
+
+    <div class="search-layout">
+      <!-- 左侧：Web 固定显示过滤器；Mob 隐藏（用 drawer） -->
+
+      <aside class="filter-panel">
+        <article class="filter-card">
+          <header class="filter-card__top">
+            <h2 class="filter-card__title">sort &amp; filter</h2>
+            <button class="filter-reset" type="button" data-filter-reset>Reset</button>
+          </header>
+      
+          <!-- 新增一层 body（便于留内边距） -->
+          <div class="filter-card__body">
+            <!-- 三组 filter-group 放这里 -->
+            
+          <!-- Group 1: Sort（单选） -->
+          <section class="filter-group">
+            <h3 class="filter-group__title">Sort</h3>
+            <div class="filter-options">
+              
+
+              <input type="radio" id="sort-price-asc"  name="sort" value="price_asc" data-default checked>
+              <label for="sort-price-asc" class="pill">Price: low → high</label>
+
+              <input type="radio" id="sort-price-desc" name="sort" value="price_desc">
+              <label for="sort-price-desc" class="pill">Price: high → low</label>
+            </div>
+          </section>
+
+          <!-- Group 2: Price（单选） -->
+          <section class="filter-group">
+            <h3 class="filter-group__title">Price</h3>
+            <div class="filter-options">
+              <input type="radio" id="price-all"   name="price" value="all" data-default checked>
+              <label for="price-all" class="pill">All</label>
+
+              <input type="radio" id="price-5"     name="price" value="lt5">
+              <label for="price-5" class="pill">Under $5</label>
+
+              <input type="radio" id="price-5-10"  name="price" value="5-10">
+              <label for="price-5-10" class="pill">$5–10</label>
+
+              <input type="radio" id="price-10-15" name="price" value="10-15">
+              <label for="price-10-15" class="pill">$10–15</label>
+
+              <input type="radio" id="price-15-20" name="price" value="15-20">
+              <label for="price-15-20" class="pill">$15–20</label>
+
+              <input type="radio" id="price-25plus" name="price" value="25+">
+              <label for="price-25plus" class="pill">$20 and above</label>
+            </div>
+          </section>
+
+          <!-- Group 3: Rating（单选） -->
+          <section class="filter-group">
+            <h3 class="filter-group__title">Rating</h3>
+            <div class="filter-options">
+              <input type="radio" id="rate-all" name="rating" value="all" data-default checked>
+              <label for="rate-all" class="pill">All</label>
+
+              <input type="radio" id="rate-5" name="rating" value="5">
+              <label for="rate-5" class="pill">★★★★★</label>
+
+              <input type="radio" id="rate-4" name="rating" value="4">
+              <label for="rate-4" class="pill">★★★★☆</label>
+
+              <input type="radio" id="rate-3" name="rating" value="3">
+              <label for="rate-3" class="pill">★★★☆☆</label>
+
+              <input type="radio" id="rate-2" name="rating" value="2">
+              <label for="rate-2" class="pill">★★☆☆☆</label>
+
+              <input type="radio" id="rate-1" name="rating" value="1">
+              <label for="rate-1" class="pill">★☆☆☆☆</label>
+            </div>
+          </section>
+
+            <button class="btn btn--primary w-full" data-filter-apply>Apply</button>
+          </div>
+        </article>
+      </aside>
+
+      
+      
+
+
+
+      <!-- 右侧：Product Matrix（复用你的卡片系统） -->
+      <div class="search-results">
+        <div class="product-grid">
+
+          <!-- 示例：三张，展示布局（真实数据替换即可） -->
+           <!-- Product 1 -->
+  <article class="product" data-sku="SKU-001">
+    <!-- Vertical card (web) -->
+    <div class="card-v section"> 
+      <div class="pv-img">
+        <!-- 点击进详情：铺满图片区域的覆盖层 -->
+  <a class="pv-link" href="#productdetail" aria-label="View detail"></a>
+
+
+        <!-- 新的数量控件 -->
+        <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+          <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+          <span class="qty__num" aria-live="polite">1</span>
+          <button class="qty__plus" type="button" aria-label="Add">＋</button>
+        </div>
+      </div>
+
+      <div class="pv-meta">
+        <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+        <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+        <span class="badge">BEST SELLER</span>
+      </div>
+    </div>
+
+
+    <!-- Horizontal card (mobile) -->
+  <div class="card-h section">
+    <div class="ph-img">
+    </div>
+    <a class="ph-link" href="#productdetail" aria-label="View detail"></a>
+
+    
+     <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+    <div class="ph-meta">
+      <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="badge">BEST SELLER</span>
+    </div>
+    <div class="ph-actions">
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+  </div>
+</article></a>
+ <!-- Product 1 -->
+ <article class="product" data-sku="SKU-001">
+  <!-- Vertical card (web) -->
+  <div class="card-v section"> 
+    <div class="pv-img">
+      <!-- 点击进详情：铺满图片区域的覆盖层 -->
+<a class="pv-link" href="#productdetail" aria-label="View detail"></a>
+
+
+      <!-- 新的数量控件 -->
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+
+    <div class="pv-meta">
+      <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="badge">BEST SELLER</span>
+    </div>
+  </div>
+
+
+  <!-- Horizontal card (mobile) -->
+<div class="card-h section">
+  <div class="ph-img">
+  </div>
+  <a class="ph-link" href="#productdetail" aria-label="View detail"></a>
+
+  
+   <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+  <div class="ph-meta">
+    <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+    <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+    <span class="badge">BEST SELLER</span>
+  </div>
+  <div class="ph-actions">
+    <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+      <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+      <span class="qty__num" aria-live="polite">1</span>
+      <button class="qty__plus" type="button" aria-label="Add">＋</button>
+    </div>
+  </div>
+</div>
+</article></a>
+ <!-- Product 1 -->
+ <article class="product" data-sku="SKU-001">
+  <!-- Vertical card (web) -->
+  <div class="card-v section"> 
+    <div class="pv-img">
+      <!-- 点击进详情：铺满图片区域的覆盖层 -->
+<a class="pv-link" href="#productdetail" aria-label="View detail"></a>
+
+
+      <!-- 新的数量控件 -->
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+
+    <div class="pv-meta">
+      <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="badge">BEST SELLER</span>
+    </div>
+  </div>
+
+
+  <!-- Horizontal card (mobile) -->
+<div class="card-h section">
+  <div class="ph-img">
+  </div>
+  <a class="ph-link" href="#productdetail" aria-label="View detail"></a>
+
+  
+   <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+  <div class="ph-meta">
+    <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+    <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+    <span class="badge">BEST SELLER</span>
+  </div>
+  <div class="ph-actions">
+    <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+      <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+      <span class="qty__num" aria-live="polite">1</span>
+      <button class="qty__plus" type="button" aria-label="Add">＋</button>
+    </div>
+  </div>
+</div>
+</article></a>
+
+
+
+  <!-- Mobile Drawer：Filter（与 cart/sort 类似的底部抽屉） -->
+  <section class="filter-drawer" hidden>
+    <div class="filter-drawer__scrim" data-close-filter></div>
+    <div class="filter-drawer__panel">
+      <header class="fd-head">
+        <button class="fd-close" data-close-filter aria-label="Close">❎</button>
+        <div class="fd-title">sort &amp; filter</div>
+        <button class="filter-reset" type="button" data-filter-reset>Reset</button>
+      </header>
+
+      <div class="fd-body">
+        <!-- 直接复用上面的三组（保持 name/ids 一致） -->
+        <section class="filter-group">
+          <h3 class="filter-group__title">Sort</h3>
+          <div class="filter-options">
+           
+
+            <input type="radio" id="m-sort-price-asc" name="m-sort" value="price_asc" data-bind="sort"  data-default checked>
+            <label for="m-sort-price-asc" class="pill">Price: low → high</label>
+
+            <input type="radio" id="m-sort-price-desc" name="m-sort" value="price_desc" data-bind="sort">
+            <label for="m-sort-price-desc" class="pill">Price: high → low</label>
+          </div>
+        </section>
+
+        <section class="filter-group">
+          <h3 class="filter-group__title">Price</h3>
+          <div class="filter-options">
+            <input type="radio" id="m-price-all" name="m-price" value="all" data-bind="price" data-default checked>
+            <label for="m-price-all" class="pill">All</label>
+
+            <input type="radio" id="m-price-5" name="m-price" value="lt5" data-bind="price">
+            <label for="m-price-5" class="pill">Under $5</label>
+
+            <input type="radio" id="m-price-5-10" name="m-price" value="5-10" data-bind="price">
+            <label for="m-price-5-10" class="pill">$5–10</label>
+
+            <input type="radio" id="m-price-10-15" name="m-price" value="10-15" data-bind="price">
+            <label for="m-price-10-15" class="pill">$10–15</label>
+
+            <input type="radio" id="m-price-15-20" name="m-price" value="15-20" data-bind="price">
+            <label for="m-price-15-20" class="pill">$15–20</label>
+
+            <input type="radio" id="m-price-20-25" name="m-price" value="20-25" data-bind="price">
+            <label for="m-price-20-25" class="pill">$20–25</label>
+
+            <input type="radio" id="m-price-25plus" name="m-price" value="25+" data-bind="price">
+            <label for="m-price-25plus" class="pill">$25 and above</label>
+          </div>
+        </section>
+
+        <section class="filter-group">
+          <h3 class="filter-group__title">Rating</h3>
+          <div class="filter-options">
+            <input type="radio" id="m-rate-all" name="m-rating" value="all" data-bind="rating" data-default checked>
+            <label for="m-rate-all" class="pill">All</label>
+
+            <input type="radio" id="m-rate-5" name="m-rating" value="5" data-bind="rating">
+            <label for="m-rate-5" class="pill">★★★★★</label>
+
+            <input type="radio" id="m-rate-4" name="m-rating" value="4" data-bind="rating">
+            <label for="m-rate-4" class="pill">★★★★☆</label>
+
+            <input type="radio" id="m-rate-3" name="m-rating" value="3" data-bind="rating">
+            <label for="m-rate-3" class="pill">★★★☆☆</label>
+
+            <input type="radio" id="m-rate-2" name="m-rating" value="2" data-bind="rating">
+            <label for="m-rate-2" class="pill">★★☆☆☆</label>
+
+            <input type="radio" id="m-rate-1" name="m-rating" value="1" data-bind="rating">
+            <label for="m-rate-1" class="pill">★☆☆☆☆</label>
+          </div>
+        </section>
+      </div>
+
+      <footer class="fd-foot">
+        <button class="btn btn--primary w-full" data-filter-apply>Apply</button>
+      </footer>
+    </div>
+  </section>
+</section>

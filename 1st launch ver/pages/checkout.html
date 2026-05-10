@@ -1,0 +1,162 @@
+
+<section class="section chkpage">
+  <div class="container">
+
+    <!-- 页面标题（和你 buy again 等页面一致的 serif 带细线） -->
+    <h1 class="page-title--serif">checkout</h1>
+
+    <!-- 顶部返回（可选） -->
+    <div class="chkpage__back">
+      <a href="#home" class="link-plain">← Back to shopping</a>
+      <!-- 如果想回到购物车抽屉，保持 href='#home'，后续也可以做一个“打开购物车”的引导 -->
+    </div>
+
+    <!-- 内容区：web 两列（左信息右订单），mob 竖排 -->
+    <div class="checkout__grid">
+      <!-- 左列（信息 + 协议） -->
+      <div class="chk-left">
+
+        <!-- Delivery Info（pillcase） -->
+        <article class="infocard">
+          <div class="infocard__title infocard__title--row">
+            <span>Delivery info</span>
+            <span class="title-note">* We currently deliver only within the Greater Boston area.</span>
+          </div>
+          <div class="infocard__body">
+            <form class="chk-form" id="chkForm" autocomplete="on" novalidate>
+              <div class="form-row">
+                <label class="form-label">Country/Region</label>
+                <input class="form-input" name="country" value="United States" disabled>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Name</label>
+                <input class="form-input" name="firstName" required>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Address</label>
+                <input class="form-input" name="street" placeholder="Street & number" required>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Apartment / Unit (optional)</label>
+                <input class="form-input" name="apt">
+              </div>
+
+              <div class="form-3col">
+                <div class="form-row">
+                  <label class="form-label">City</label>
+                  <select class="form-input" name="city" required>
+                    <option value="">Select</option>
+                    <option>Boston</option><option>Cambridge</option>
+                    <option>Somerville</option><option>Brookline</option>
+                    <option>Allston</option><option>Brighton</option>
+                    <option>Medford</option><option>Quincy</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label class="form-label">State</label>
+                  <input class="form-input" name="state" value="MA" disabled>
+                </div>
+                <div class="form-row">
+                  <label class="form-label">ZIP</label>
+                  <input class="form-input" name="zip" inputmode="numeric" pattern="\d{5}" placeholder="5 digits" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Phone</label>
+                <input class="form-input" name="phone" inputmode="tel" placeholder="(XXX) XXX-XXXX" required>
+                <div class="form-hint">We’ll use your phone for delivery updates.</div>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <!-- Shipping agreement（页面版不需要 <details> 折叠的话可直接用 infocard） -->
+        <article class="infocard">
+          <div class="infocard__title">Shipping agreement</div>
+          <div class="infocard__body">
+            <p class="muted">By placing this order you agree to our delivery window (8am–10pm) and building access policy. Packages left at door are considered delivered.</p>
+            <label class="chk-agree">
+              <input type="checkbox" id="agree" required>
+              <span>I agree to the shipping terms.</span>
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <!-- 右列（订单摘要） -->
+      <aside class="chk-right">
+        <article class="infocard infocard--bg" id="summaryBox">
+          <div class="infocard__title">Order summary</div>
+          <div class="infocard__body">
+            <!-- Delivery way -->
+            <div class="line between">
+              <div class="pill-light">🚚 Local delivery</div>
+            </div>
+
+            <!-- 购物车行（固定数量、无 remove） -->
+            <div class="cart-lines">
+              <div class="cart-line">
+                <div class="line-img"></div>
+                <div class="line-meta">
+                  <div class="line-name">Gewez Spicy Chicken Crispy Noodle Snack</div>
+                  <div class="line-sub">Crispy Noodles • Spicy</div>
+                  <div class="line-qty">Qty: 2</div>
+                </div>
+                <div class="line-price">$159.98</div>
+              </div>
+
+              <div class="cart-line">
+                <div class="line-img"></div>
+                <div class="line-meta">
+                  <div class="line-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+                  <div class="line-sub">Drinks • Juice</div>
+                  <div class="line-qty">Qty: 1</div>
+                </div>
+                <div class="line-price">$5.99</div>
+              </div>
+            </div>
+
+            <!-- 小计（左右对齐） -->
+            <div class="sum">
+              <div class="sum__row"><span>Items total</span><strong class="sum__items">$165.97</strong></div>
+              <div class="sum__row sum__row--accent"><span>Delivery fee</span><strong class="sum__ship">$6.95</strong></div>
+              <div class="sum__row"><span>Tax</span><strong class="sum__tax">$0.00</strong></div>
+              <div class="sum__row sum__row--total"><span>Total</span><strong class="sum__total">$172.92</strong></div>
+            </div>
+          </div>
+
+          <!-- Apply coupon（下拉选择，宽度跟 infocard 一致） -->
+          <div class="infocard__body">
+            <div class="coupon-select">
+              <button class="coupon-toggle" aria-haspopup="listbox" aria-expanded="false">
+                apply coupon ▾
+              </button>
+              <div class="coupon-menu" role="listbox">
+                <button class="coupon-opt" role="option" aria-selected="false"
+                        data-code="FREE-CRISPY" data-type="GIFT"
+                        data-rule="Spend $9.99, get crispy noodle free">
+                  <span class="coupon-type coupon-type--gift">GIFT</span>
+                  <span class="coupon-rule">Spend $9.99, get crispy noodle free</span>
+                  <span class="coupon-radio" aria-hidden="true"></span>
+                </button>
+                <button class="coupon-opt" role="option" aria-selected="false"
+                        data-code="OFF20" data-type="DISCOUNT"
+                        data-rule="20% off over $20.99 (cap $20)">
+                  <span class="coupon-type coupon-type--discount">DISCOUNT</span>
+                  <span class="coupon-rule">20% off over $20.99 (cap $20)</span>
+                  <span class="coupon-radio" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <button class="btn btn--primary w-full" id="placeOrderBtn" style="margin-top:12px;">Make payment</button>
+      </aside>
+    </div>
+  </div>
+</section>

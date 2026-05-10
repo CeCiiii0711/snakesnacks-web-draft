@@ -1,0 +1,40 @@
+<!-- Sign up -->
+<section class="section auth auth--center">
+  <div class="auth-shell">
+    <h1 class="guest__headline"> sign up</h1>
+
+    <div class="form__group">
+      <label class="form__label" for="su-code">your name</label>
+      <input id="su-code" class="form__input" type="text" inputmode="latin-name" placeholder="first name/ last name" required>
+    </div>
+
+    <form class="form" aria-label="sign up">
+      <div class="form__group">
+        <label class="form__label" for="su-email">email</label>
+        <div class="input-group">
+          <input id="su-email" class="form__input" type="email" placeholder="you@example.com" required>
+          <button type="button" class="btn btn--pill btn--sm btn--login">send code</button>
+        </div>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="su-code">verification code</label>
+        <input id="su-code" class="form__input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" required>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="su-pass">set password</label>
+        <input id="su-pass" class="form__input" type="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="su-pass2">confirm password</label>
+        <input id="su-pass2" class="form__input" type="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="form__actions">
+        <a href="#registered" class="btn btn--pill btn--signup" type="submit">get on board!</a>
+      </div>
+    </form>
+  </div>
+</section>

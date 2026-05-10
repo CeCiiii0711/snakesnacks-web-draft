@@ -1,0 +1,324 @@
+<!-- Explore — body partial only -->
+<section class="section explore">
+  <div class="explore-shell">
+    <!-- Row 1: Primary categories (round icon + label, horizontal scroll) -->
+    <nav class="cat1 scroll-x" aria-label="Primary categories">
+      <ul class="cat1__list" role="tablist">
+
+
+
+        <li class="cat1__item is-active" role="tab" aria-selected="true">
+          <button class="cat1__btn" data-cat="all" aria-label="all">
+            <span class="cat1__icon-wrap">
+              <span class="cat1__emoji" aria-hidden="true">👌</span>
+              <!-- later use img:
+              <img class="cat1__img" src="assets/cat/instant.png" alt="Instant" loading="lazy">
+              -->
+            </span>
+            <span class="cat1__label">All</span>
+          </button>
+        </li>
+
+
+        <li class="cat1__item" role="tab" aria-selected="true">
+          <button class="cat1__btn" data-cat="instant" aria-label="Instant">
+            <span class="cat1__icon-wrap">
+              <span class="cat1__emoji" aria-hidden="true">🍜</span>
+              <!-- later use img:
+              <img class="cat1__img" src="assets/cat/instant.png" alt="Instant" loading="lazy">
+              -->
+            </span>
+            <span class="cat1__label">Instant</span>
+          </button>
+        </li>
+
+
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="drinks" aria-label="Drinks">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🧃</span></span>
+            <span class="cat1__label">Drinks</span>
+          </button>
+        </li>
+
+
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="crisps" aria-label="Crisps">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🍟</span></span>
+            <span class="cat1__label">Crisps</span>
+          </button>
+        </li>
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="pastry" aria-label="Pastry">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🍪</span></span>
+            <span class="cat1__label">Biscuits <br>& Pastry</span>
+          </button>
+        </li>
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="sweets" aria-label="Sweets">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🍬</span></span>
+            <span class="cat1__label">Sweets</span>
+          </button>
+        </li>
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="meat" aria-label="Meat">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🍖</span></span>
+            <span class="cat1__label">Meat</span>
+          </button>
+        </li>
+        <li class="cat1__item" role="tab">
+          <button class="cat1__btn" data-cat="vegan" aria-label="Vegan">
+            <span class="cat1__icon-wrap"><span class="cat1__emoji">🫘</span></span>
+            <span class="cat1__label">Vegan</span>
+          </button>
+        </li>
+
+            <!-- Nuts & Fruits -->
+      <li class="cat1__item" role="tab">
+        <button class="cat1__btn" data-cat="nuts" aria-label="Nuts & Fruits">
+          <span class="cat1__icon-wrap"><span class="cat1__emoji">🍇</span></span>
+          <span class="cat1__label">Nuts <br>& Fruits</span>
+        </button>
+      </li>
+
+      <!-- Daily necessities -->
+      <li class="cat1__item" role="tab">
+        <button class="cat1__btn" data-cat="daily" aria-label="Daily necessities">
+          <span class="cat1__icon-wrap"><span class="cat1__emoji">🏠</span></span>
+          <span class="cat1__label">Daily <br>necessities</span>
+        </button>
+      </li>
+      </ul>
+    </nav>
+
+
+
+    <!-- Row 2: Sub-categories pills (changes by primary category; horizontal scroll)
+         default example shows "Pastry" subcats -->
+         <div class="cat2 scroll-x" aria-label="Subcategories">
+          <ul class="cat2__list" id="cat2List"></ul>
+        </div>
+        
+
+  <template id="tpl-cat2-pill">
+    <li>
+      <button class="cat2__pill" data-sub="">
+        <span class="cat2__icon">🍪</span>
+        <span class="cat2__label">Label</span>
+      </button>
+    </li>
+  </template>
+  
+
+
+  <!-- Info + Sort -->
+   <br>
+
+  <div class="info-bar">
+    <div class="info-left">Recommended</div>
+
+    <div class="info-right" style="display:flex; gap:8px">
+
+
+      <!-- Mobile hamburger button -->
+      <div class="sort-mobile"><button id="sortMobileBtn" class="sort-btn">Sort</button></div>
+
+      <!-- desktop drop down-->
+      <div class="sort-desktop">
+        <button class="sort-btn js-sort-toggle" aria-haspopup="menu" aria-expanded="false">
+          Sort by: <span class="js-sort-label">Price</span> ▾
+        </button>
+        <div class="sort-menu" role="menu">
+          <button class="sort-option" data-sort="price_asc">Price, low to high</button>
+          <button class="sort-option" data-sort="price_desc">Price, high to low</button>
+        </div>
+      </div>
+      
+
+      
+    </div>
+  </div>
+
+  <br>
+  
+<!-- Product matrix -->
+<div class="product-grid" id="exploreGrid">
+
+  <!-- Product 1 -->
+  <article class="product" data-sku="SKU-001">
+    <!-- Vertical card (web) -->
+    <div class="card-v section"> 
+      <div class="pv-img">
+        <!-- 点击进详情：铺满图片区域的覆盖层 -->
+  <a class="pv-link" href="#productdetail" aria-label="View detail"></a>
+
+
+        <!-- 新的数量控件 -->
+        <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+          <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+          <span class="qty__num" aria-live="polite">1</span>
+          <button class="qty__plus" type="button" aria-label="Add">＋</button>
+        </div>
+      </div>
+
+      <div class="pv-meta">
+        <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+        <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+        <span class="pv-badge best">BEST SELLER</span>
+      </div>
+    </div>
+
+
+    <!-- Horizontal card (mobile) -->
+  <div class="card-h section">
+    <div class="ph-img">
+    </div>
+    <a class="ph-link" href="#productdetail" aria-label="View detail"></a>
+
+    
+     <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+    <div class="ph-meta">
+      <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="ph-badge best">BEST SELLER</span>
+    </div>
+    <div class="ph-actions">
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+  </div>
+</article></a>
+
+<!-- Product 1 -->
+<article class="product" data-sku="SKU-001">
+  <!-- Vertical card (web) -->
+  <div class="card-v section">
+    <div class="pv-img">
+      <!-- 新的数量控件 -->
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+
+    <div class="pv-meta">
+      <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="pv-badge best">BEST SELLER</span>
+    </div>
+  </div>
+
+  <!-- Horizontal card (mobile) -->
+<div class="card-h section">
+  <div class="ph-img"><!-- 点击进详情：铺满图片区域的覆盖层 -->
+  <a class="pv-link" href="#productdetail" aria-label="View detail"></a></div>
+
+   <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+  <div class="ph-meta">
+    <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+    <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+    <span class="ph-badge best">BEST SELLER</span>
+  </div>
+  <div class="ph-actions">
+    <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+      <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+      <span class="qty__num" aria-live="polite">1</span>
+      <button class="qty__plus" type="button" aria-label="Add">＋</button>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- Product 1 -->
+<article class="product" data-sku="SKU-001">
+  <!-- Vertical card (web) -->
+  <div class="card-v section">
+    <div class="pv-img">
+
+      <!-- 新的数量控件 -->
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+
+    <div class="pv-meta">
+      <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="pv-badge best">BEST SELLER</span>
+    </div>
+  </div>
+
+  <!-- Horizontal card (mobile) -->
+<div class="card-h section">
+  <div class="ph-img"></div>
+   <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+  <div class="ph-meta">
+    <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+    <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+    <span class="pv-badge new">NEW ARRIVAL</span>
+  </div>
+  <div class="ph-actions">
+    <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+      <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+      <span class="qty__num" aria-live="polite">1</span>
+      <button class="qty__plus" type="button" aria-label="Add">＋</button>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- Product 1 -->
+<article class="product" data-sku="SKU-001">
+  <!-- Vertical card (web) -->
+  <div class="card-v section">
+    <div class="pv-img">
+      <!-- 新的数量控件 -->
+      <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+        <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+        <span class="qty__num" aria-live="polite">1</span>
+        <button class="qty__plus" type="button" aria-label="Add">＋</button>
+      </div>
+    </div>
+
+    <div class="pv-meta">
+      <div class="pv-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+      <div class="pv-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+      <span class="pv-badge low">ALMOST SOLD OUT</span>
+    </div>
+  </div>
+
+  <!-- Horizontal card (mobile) -->
+<div class="card-h section">
+  <div class="ph-img"></div>
+   <!-- <button class="icon-circle wish" aria-label="Add to wishlist">♡</button>-->
+  <div class="ph-meta">
+    <div class="ph-name">Master Kong Rock Sugar Asian Pear Drink (500ml)</div>
+    <div class="ph-price"><span class="price">$5.99</span> <span class="was">$8.99</span></div>
+    <span class="ph-badge recommanded">SNAKE's FAVORITE</span>
+  </div>
+  <div class="ph-actions">
+    <div class="qty" data-state="idle" data-qty="0" role="group" aria-label="Add to cart">
+      <button class="qty__bin"  type="button" aria-label="Remove">🗑</button>
+      <span class="qty__num" aria-live="polite">1</span>
+      <button class="qty__plus" type="button" aria-label="Add">＋</button>
+    </div>
+  </div>
+</div>
+</article>
+
+
+
+
+    
+
+</div>
+</section>
+
+
+
+

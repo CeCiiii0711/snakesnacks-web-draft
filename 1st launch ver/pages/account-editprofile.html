@@ -1,0 +1,78 @@
+<!-- 标题条（与 buy again 一致的上下细线） -->
+<section class="section section--lined">
+    <div class="container">
+      <h1 class="page-title--serif">edit profile</h1>
+    </div>
+  </section>
+  
+  <!-- 表单主体 -->
+  <section class="section editprofile">
+    <div class="container">
+      <form class="info profile-form" novalidate>
+        <div class="infocards">
+
+          <!-- 左列：头像 -->
+          <div class="infocard col-left">
+            <div class="infocard__title">Avatar 
+              <span class="title-note"><br> * More avatar options are on the way</span>
+            </div>
+            <div class="infocard__body">
+              <div class="avatar-row">
+                <div class="avatar-preview">
+                  <img src="assets/avatar1.png" alt="Current avatar" />
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- 左列：显示名 / 用户ID -->
+          <div class="infocard">
+            <div class="infocard__title">Name / contact</div>
+            <ul class="infocard__list">
+              <li class="infocard__item">
+                <span class="infocard__icon">🪪</span>
+                <input class="infocard__input" type="text" name="displayName" required placeholder="current name">
+              </li>
+              <li class="infocard__item">
+                <span class="infocard__icon">📮</span>
+                <input class="infocard__input" type="text" name="userId" required placeholder="current email">
+              </li>
+            </ul>
+          </div>
+  
+          <!-- Save（保持与 infocard 等宽，黑底 hover 变 accent） -->
+          <div class="infocard infocard--simple info__actions col-left">
+          
+              <button class="btn btn--save" type="button" data-save-profile>Save</button>
+            </div>
+       
+        </div>
+      </form>
+    </div>
+  
+    <!-- 头像选择弹窗（沿用 modal 样式） -->
+    <div class="modal modal--avatar" hidden>
+      <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="avtTitle">
+        <div id="avtTitle" class="modal__title">Choose avatar</div>
+        <div class="avatar-grid">
+          <button class="avatar-opt is-selected" data-src="assets/avatar1.png">
+            <img src="assets/avatar1.png" alt="Avatar 1">
+          </button>
+          <button class="avatar-opt" data-src="assets/avatar2.png">
+            <img src="assets/avatar2.png" alt="Avatar 2">
+          </button>
+          <button class="avatar-opt" data-src="assets/avatar3.png">
+            <img src="assets/avatar3.png" alt="Avatar 3">
+          </button>
+          <button class="avatar-opt" data-src="assets/avatar4.png">
+            <img src="assets/avatar4.png" alt="Avatar 4">
+          </button>
+        </div>
+        <div style="display:grid; gap:8px; margin-top:10px">
+          <button class="btn btn--save" type="button" data-avatar-save>Save</button>
+          <button class="btn-line" type="button" data-avatar-cancel>Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  

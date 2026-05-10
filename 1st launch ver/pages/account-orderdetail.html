@@ -1,0 +1,104 @@
+<!-- Order Detail — body partial only -->
+<section class="section orderdetail">
+  <div class="container">
+    <h1 class="page-title--serif">order details</h1>
+
+    <section class="mainmargin">
+
+    <div class="od-grid">
+      <!-- LEFT -->
+      <div class="od-left">
+
+        <!-- Section 1: Order details -->
+        <article class="infocard">
+          <h2 class="infocard__title">Order details</h2>
+          <ul class="kvlist">
+            <li class="kv">
+              <span class="kv__key">Shipping status</span>
+              <span class="kv__val">
+                <span class="od-badge preparing">Preparing</span>
+                <!-- 其它状态可用：badge--preparing / badge--delivered / badge--cancelled -->
+              </span>
+            </li>
+            <li class="kv"><span class="kv__key">Order number</span><span class="kv__val">SNK-2025-100237</span></li>
+            <li class="kv"><span class="kv__key">Order date</span><span class="kv__val">2025-10-05 14:36</span></li>
+          </ul>
+        </article>
+
+        <!-- Section 2: Delivery info -->
+        <article class="infocard">
+          <h2 class="infocard__title">Delivery info</h2>
+          <ul class="kvlist">
+            <li class="kv"><span class="kv__key">Name</span><span class="kv__val">Ceci Yang</span></li>
+            <li class="kv"><span class="kv__key">Phone</span><span class="kv__val">(346) 555-0199</span></li>
+            <li class="kv"><span class="kv__key">Country/Region</span><span class="kv__val">United States</span></li>
+            <li class="kv"><span class="kv__key">City</span><span class="kv__val">Boston</span></li>
+            <li class="kv"><span class="kv__key">State</span><span class="kv__val">MA</span></li>
+            <li class="kv"><span class="kv__key">Address</span><span class="kv__val">77 Mass Ave, Apt 3B</span></li>
+            <li class="kv"><span class="kv__key">ZIP code</span><span class="kv__val">02139</span></li>
+          </ul>
+        </article>
+
+        <!-- Section 3: Payment info -->
+        <article class="infocard">
+          <h2 class="infocard__title">Payment info</h2>
+          <ul class="kvlist">
+            <li class="kv">
+              <span class="kv__key">Status</span>
+              <span class="kv__val"><span class="od-badge paid">PAID</span></span>
+            </li>
+            <li class="kv"><span class="kv__key">Method</span><span class="kv__val">Card (Visa •••• 4242)</span></li>
+            <li class="kv"><span class="kv__key">Square ID</span><span class="kv__val">sq_7q9aKJr2L0X</span></li>
+            <li class="kv"><span class="kv__key">Amount paid</span><span class="kv__val">$92.99</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- RIGHT -->
+      <aside class="od-right">
+        <!-- Section 4: Order summary（固定项；复用你 checkout/cart 的横版卡片样式） -->
+        <article class="infocard infocard--bg">
+          <h2 class="infocard__title">Order summary</h2>
+
+          <div class="cart-lines">
+            <!-- 示例行 1 -->
+            <div class="cart-line" data-price="79.99">
+              <div class="line-img"></div>
+              <div class="line-meta">
+                <div class="line-name">Gewez Spicy Chicken Crispy Noodle Snack</div>
+                <div class="line-sub">Crispy noodles · Spicy</div>
+              </div>
+              <div class="line-qty">× 2</div>
+              <div class="line-amt">$159.98</div>
+            </div>
+            <!-- 示例行 2 -->
+            <div class="cart-line" data-price="5.99">
+              <div class="line-img"></div>
+              <div class="line-meta">
+                <div class="line-name">Master Kong Asian Pear Drink (500ml)</div>
+                <div class="line-sub">Drinks · Juice</div>
+              </div>
+              <div class="line-qty">× 3</div>
+              <div class="line-amt">$17.97</div>
+            </div>
+          </div>
+          
+          <ul class="sumlist">
+            <li class="sum"><span>Items total</span><span class="sum__items">$165.97</span></li>
+            <li class="sum"><span>Delivery fee</span><span class="sum__ship">$6.95</span></li>
+            <li class="sum"><span>Tax</span><span class="sum__tax">$0.00</span></li>
+            <li class="sum sum--coupon"><span>Coupon</span><span>20% off coupon</span></li>
+            <li class="sum discount"><span>Discount</span><span>-$2.99</span></li>
+            
+            <li class="sum sum--total"><span>Total</span><span class="sum__total">$172.92</span></li>
+          </ul>
+
+
+        </article>
+      </aside>
+    </div>
+</section>
+
+
+  </div>
+</section>

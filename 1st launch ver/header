@@ -1,0 +1,57 @@
+
+  <!-- Fixed Slogan / Editable marquee -->
+<header class="full-header">
+
+  <div class="slogan section" role="region" aria-label="Store announcement">
+    <div class="container">
+      <div class="slogan__track" aria-hidden="true">
+        <div class="slogan__item">🌟welcome to snake snack! join membership to get $10 coupon! </div>
+        <div class="slogan__item">👀welcome to snake snack! join membership to get $10 coupon!</div>
+        <div class="slogan__item">🌟welcome to snake snack! join membership to get $10 coupon!</div>
+        <div class="slogan__item">👀welcome to snake snack! join membership to get $10 coupon!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Header -->
+  <div class="header section" role="banner">
+    <div class="container header__inner">
+      <!-- Left LOGO (bar.png) -->
+      <a href="#home" class="header__logo" aria-label="Brand home">
+        <img src="bar.png" alt="Brand Logo" />
+      </a>
+
+      <!-- Center Search -->
+      <div class="header__search">
+        <button class="search__button" type="submit" title="#Search" aria-label="Search">🔍
+        </button>
+        <form class="search" role="search" action="#search" method="get">
+          <input class="search__input" type="search" name="q" placeholder="Search all…" aria-label="Search" />
+    
+        </form>
+      </div>
+
+      <!-- Right Icons: Language / Cart / Settings (no radius) -->
+      <div class="header__icons" aria-label="Quick actions">
+        <button class="icon-btn" title="Language" aria-label="Language" data-open-lang>
+          🌍
+        </button>
+        <button class="icon-btn" title="Cart" aria-label="Cart" data-open-cart>🛒
+          <span class="cart-badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+
+  <!-- Tab Bar -->
+  <nav class="tabbar section" aria-label="Main navigation">
+    <div class="container">
+      <div class="tabbar__nav" role="tablist">
+        <a href="#home" class="tabbar__link tabbar__link--active" role="tab" aria-selected="true" aria-current="page">Home</a>
+        <a href="#explore" class="tabbar__link" role="tab">Explore</a>
+        <a href="#snacklab" class="tabbar__link" role="tab">Snack Lab</a>
+        <a href="#account" class="tabbar__link" role="tab">Account</a>
+      </div>
+    </div>
+  </nav>
+</header>
+

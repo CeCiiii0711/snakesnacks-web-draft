@@ -1,0 +1,32 @@
+
+    <section class="section section--lined">
+        <div class="container">
+            <h1 class="page-title--serif">Your coupons</h1>
+        </div>
+      </section>
+
+<section class="mainmargin">
+    <!-- 触发按钮 -->
+    <div class="coupon-actions">
+      <button class="btn btn--primary" data-open-coupon-modal>Fetch coupon</button>
+      <p class="coupon-hint">Try sample codes: <code>FREE-NOODLE</code> or <code>OFF20</code></p>
+    </div>
+
+    <!-- 券矩阵 -->
+    <div class="coupon-grid" id="couponGrid">
+      <!-- 初始为空；点击 Fetch 后动态插入 -->
+    </div>
+  </div>
+
+  <!-- 用于渲染单张券的模板 -->
+  <template id="tpl-coupon-card">
+    <article class="coupon">
+      <div class="coupon__type">TYPE</div>
+      <div class="coupon__rule">Rule text…</div>
+      <div class="coupon__meta">
+        <div class="coupon__exp"><strong>Expiration date:</strong> <span>YYYY-MM-DD</span></div>
+        <div class="coupon__terms"><strong>Terms:</strong> <span>…</span></div>
+      </div>
+    </article>
+  </template>
+</section>

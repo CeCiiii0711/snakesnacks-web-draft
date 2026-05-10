@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <title>E‑commerce Prototype | Web + Mobile</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+
+
+
+
+<body>
+  <a class="visually-hidden" href="#main">Skip to main content</a>
+
+
+  <!-- Fixed Slogan / Editable marquee -->
+<header class="full-header">
+
+  <div class="slogan section" role="region" aria-label="Store announcement">
+    <div class="container">
+      <div class="slogan__track" aria-hidden="true">
+        <div class="slogan__item">🌟welcome to snake snack! join membership to get $10 coupon! </div>
+        <div class="slogan__item">👀welcome to snake snack! join membership to get $10 coupon!</div>
+        <div class="slogan__item">🌟welcome to snake snack! join membership to get $10 coupon!</div>
+        <div class="slogan__item">👀welcome to snake snack! join membership to get $10 coupon!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Header -->
+  <div class="header section" role="banner">
+    <div class="container header__inner">
+      <!-- Left LOGO (bar.png) -->
+      <a href="#home" class="header__logo" aria-label="Brand home">
+        <img src="img/bar.png" alt="Brand Logo" />
+      </a>
+
+      <!-- Center Search -->
+      <div class="header__search">
+        <button class="search__button" type="submit" title="#Search" aria-label="Search">🔍
+        </button>
+        <form class="search" role="search" action="#search" method="get">
+          <input class="search__input" type="search" name="q" placeholder="Search all…" aria-label="Search" />
+    
+        </form>
+      </div>
+
+      <!-- Right Icons: Language / Cart / Settings (no radius) -->
+      <div class="header__icons" aria-label="Quick actions">
+        <button class="icon-btn" title="Language" aria-label="Language" data-open-lang>
+          🌍
+        </button>
+        <button class="icon-btn" title="Cart" aria-label="Cart" data-open-cart>🛒
+          <span class="cart-badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+
+  <!-- Tab Bar -->
+  <nav class="tabbar section" aria-label="Main navigation">
+    <div class="container">
+      <div class="tabbar__nav" role="tablist">
+        <a href="#home" class="tabbar__link tabbar__link--active" role="tab" aria-selected="true" aria-current="page">Home</a>
+        <a href="#explore" class="tabbar__link" role="tab">Explore</a>
+        <a href="#snacklab" class="tabbar__link" role="tab">Snack Lab</a>
+        <a href="#account" class="tabbar__link" role="tab">Account</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+  <!-- Main -->
+  <main id="main" class="section" role="main">
+    <!-- Default content (will be replaced when partials load). Keep as fallback. -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <h1 id="hero-title">Your e‑commerce prototype is ready</h1>
+      <p>Fixed announcement + header on top; bottom tab bar on mobile (top on desktop). Two breakpoints implemented. Replace styles & content as needed.</p>
+    </section>
+
+    <section class="placeholder container" aria-labelledby="placeholder-title">
+      <div class="placeholder__box">
+        <h2 id="placeholder-title">Body area</h2>
+        <p>This area will swap based on tab (Home / Explore / Snack Lab / Account). Currently placeholder only; no backend wired.</p>
+      </div>
+    </section>
+  </main>
+
+
+
+
+  <footer class="footer footer--compact section" role="contentinfo">
+
+    <div class="container footer__center">
+      <img src="footer.png" alt="Snack Planet logo" class="footer__logo" />
+      <p class="footer__legal">all rights reserved by snack planet.</p>
+  
+      <nav class="footer__links" aria-label="Footer links">
+        <a href="#about" class="footer__link">about us</a>
+        <a href="#customer-service" class="footer__link">customer service</a>
+        <a href="#policies" class="footer__link">policies</a>
+      </nav>
+    </div>
+  </footer>
+  
+
+
+
+
+  <!-- Cart Drawer (left sheet) -->
+<aside class="cart" aria-hidden="true">
+  <div class="cart__scrim" data-close-cart aria-hidden="true"></div>
+
+  <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <!-- Sticky header -->
+    <header class="cart__header">
+      <h2 id="cartTitle">My cart <span class="cart__count" aria-hidden="true">0</span></h2>
+      <button class="cart__close" aria-label="Close cart" data-close-cart>×</button>
+    </header>
+
+    <!-- Scroll body -->
+    <div class="cart__body">
+      <!-- 白色 pill 容器 -->
+      <div class="cart__pill">
+        <div class="cart__title">
+          <img class="cart__title-img" src="assets/delivery.png" alt="">
+          <div class="cart__title-text">
+            <div class="cart__delivery"><strong>Fast Delivery</strong></div>
+            <div class="cart__hint">order in between 8am–10pm to <br> enjoy same-day delivery service</div>
+          </div>
+        </div>
+
+        <!-- Line items：使用你的 horizontal 结构；badge 去掉，qty 下方加 Remove -->
+        <div class="cart__lines">
+          <!-- 示例一条；将来后端渲染循环 -->
+          <article class="cart-line product" data-sku="SKU-001" data-price="5.99">
+            <div class="card-h">
+              <div class="ph-img"></div>
+              <div class="ph-meta">
+                <div class="ph-name">Genki Forest Sparkling Water, White Peach Flavor 330 ml*6</div>
+                <div class="ph-price">
+                  <span class="price">$5.99</span>
+                  <span class="was">$8.99</span>
+                </div>
+              </div>
+
+              <div class="ph-actions">
+                <!-- 直接用你现成的数量控件 -->
+                <div class="qty" data-state="compact" data-qty="2" role="group" aria-label="Quantity">
+                  <button class="qty__bin"  type="button" aria-label="Remove">🗑️</button>
+                  <span class="qty__num" aria-live="polite">2</span>
+                  <button class="qty__plus" type="button" aria-label="Add">＋</button>
+                </div>
+                <button class="line__remove" type="button">Remove</button>
+              </div>
+            </div>
+          </article>
+          <!-- /示例 -->
+        </div>
+
+        <!-- Order summary -->
+        <div class="cart__summary">
+          <div class="cart__summary-left">Order summary</div>
+          <div class="cart__summary-right">
+            <div class="cart__row"><span>Tax</span><strong class="sum__tax">$0.00</strong></div>
+            <div class="cart__row"><span>Items total</span><strong class="sum__items">$5.99</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky footer -->
+    <footer class="cart__footer">
+      <div class="cart__total">
+        <div class="cart__total-label">Total</div>
+        <div class="cart__total-amount sum__total">$5.99</div>
+      </div>
+      <button class="cart__checkout" type="button"><a href="#checkout">Checkout</a></button>
+    </footer>
+  </div>
+</aside>
+
+
+<!-- Mobile Sort Sheet -->
+<div class="sortsheet" id="sortSheet" aria-hidden="true">
+  <div class="sortsheet__backdrop" data-close-sort></div>
+  <div class="sortsheet__panel" role="dialog" aria-modal="true" aria-labelledby="sortSheetTitle">
+    <div class="sortsheet__grip" aria-hidden="true"></div>
+    <div class="sortsheet__header">
+      <h3 id="sortSheetTitle">Sort</h3>
+      <button class="sortsheet__close" type="button" aria-label="Close" data-close-sort>✕</button>
+    </div>
+    <div class="sortsheet__content">
+      <button class="sort-option active" data-sort="price_asc">Price, low to high</button>
+      <button class="sort-option" data-sort="price_desc">Price, high to low</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- Minor JS: Tab active state + simple hash router to load body partials -->
+  
+</body>
+</html>

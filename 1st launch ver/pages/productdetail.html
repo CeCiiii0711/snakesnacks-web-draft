@@ -1,0 +1,87 @@
+<!-- Product Detail — body partial only -->
+<section class="section pdp">
+  <div class="container">
+    <div class="pdp-grid">
+      <!-- Media (left on web / top on mobile) -->
+      <aside class="pdp-media" aria-label="Product gallery">
+        <div class="pdp-gallery" data-pdp-gallery>
+
+          <!-- Thumbs -->
+          <ul class="pdp-thumbs" role="tablist" aria-label="Image thumbnails">
+            <li><button class="pdp-thumb is-active" data-idx="0" aria-label="Image 1"></button></li>
+            <li><button class="pdp-thumb" data-idx="1" aria-label="Image 2"></button></li>
+            <li><button class="pdp-thumb" data-idx="2" aria-label="Image 3"></button></li>
+            <li><button class="pdp-thumb" data-idx="3" aria-label="Image 4"></button></li>
+          </ul>
+
+          <!-- Stage -->
+          <div class="pdp-stage" role="group" aria-live="polite">
+            <!-- 用色块 div 占位；之后换成 <img class="pdp-img" src="..." alt=""> 即可 -->
+            <div class="pdp-slide is-active" data-idx="0" style="background:#E8EAF6;"></div>
+            <div class="pdp-slide" data-idx="1" style="background:#FFF3E0;"></div>
+            <div class="pdp-slide" data-idx="2" style="background:#E0F2F1;"></div>
+            <div class="pdp-slide" data-idx="3" style="background:#FCE4EC;"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Info (right on web / bottom on mobile) -->
+
+ 
+
+
+        <article class="pdp-info">
+            <!-- 分类 badge -->
+            <div class="pdp-cats">
+                <span class="pdp-cat">Instant</span>
+                <span class="pdp-cat">Crispy Noodles</span>
+              </div>
+          
+            <!-- 商品名 -->
+            <h1 class="pdp-title">Gewez Spicy Chicken Crispy Noodle Snack</h1>
+
+         <!-- 规格 -->
+         <div class="pdp-spec">
+             1 × 6 × 30 = 180 bags
+          </div>
+        
+          <!-- 介绍 -->
+          <div class="pdp-desc">
+            <h3 class="pdp-subttl">About this item</h3>
+            <p>A ready-to-eat crispy noodle snack with a bold hot &amp; spicy flavor. Light and crunchy with a savory finish; enjoyed straight from the bag at home, at school, or on the go.</p>
+          </div>
+
+          
+           
+          
+            <!-- 口味（只保留需要的）-->
+            <div class="pdp-flavors" aria-label="Flavor profile">
+              <span class="tag tag--spicy">spicy</span>
+              <span class="tag tag--salty">salty</span>
+            </div>
+          
+            <!-- 价格 + 库存 -->
+            <div class="pdp-priceblock">
+              <div class="pdp-price">
+                <span class="price">$79.99</span>
+                <span class="unit">/ case (180 bags)</span>
+              </div>
+              <div class="pdp-stock">In stock: <strong>—</strong></div>
+            </div>
+          
+
+
+
+
+        <!-- CTA -->
+        <div class="pdp-cta">
+          <!-- 你也可以把你现有的 .qty 控件放在这里 -->
+          <button class="btn btn--primary" data-add-to-cart>Add to cart</button>
+        </div>
+
+
+
+      </article>
+    </div>
+  </div>
+</section>
